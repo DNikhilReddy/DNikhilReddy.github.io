@@ -1,0 +1,440 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Main Hero */
+
+.hero {
+  height: 100vh;
+  background: black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+/* =========================
+   Flower
+========================= */
+
+.flower {
+  position: relative;
+}
+
+.stem {
+  width: 9px;
+  height: 150px;
+  background-color: #04411d;
+  margin: 0 auto;
+
+  border-radius: 3px;
+  position: absolute;
+  bottom: -2px;
+}
+
+.leaf {
+  width: 40px;
+  height: 20px;
+  background-color: #034d20;
+
+  position: absolute;
+  border-radius: 20px 0 20px 0;
+}
+
+.leaf-left {
+  left: -37px;
+  top: -110px;
+  transform: rotate(55deg);
+}
+
+.leaf-right {
+  right: -44px;
+  top: -80px;
+  transform: rotate(45deg);
+}
+
+
+.rose-bud {
+  position: absolute;
+  bottom: 146px;
+  left: 315%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+}
+
+
+
+/* =========================
+   Petals
+========================= */
+
+.petal {
+  position: absolute;
+  width: 50px;
+  height: 90px;
+
+  background-color: #df0b0b;
+  border-radius: 0 30px 0 30px;
+
+  z-index: 99;
+  left: 10px;
+
+  transform-origin: bottom center;
+
+  animation: golden-pulse 3s ease-in-out infinite;
+}
+
+
+.center-petal {
+  width: 60px;
+  height: 100px;
+  background-color: #f30606;
+
+  left: 56%;
+  transform: translateX(-50%);
+
+  border-radius: 20px;
+
+  box-shadow: 0 0 25px 10px #ff000080;
+  z-index: 3;
+}
+
+
+
+/* Side petals */
+
+.side-petal.left.p1 {
+  left: 20px;
+  top: 5px;
+  background-color: #ef0404;
+
+  transform: rotate(-20deg);
+  --rotate-angle: -20deg;
+
+  opacity: 0;
+}
+
+.side-petal.left.p2 {
+  left: 20px;
+  top: 20px;
+  background-color: #ff0606;
+
+  transform: rotate(-35deg);
+  --rotate-angle: -35deg;
+
+  opacity: 0;
+}
+
+.side-petal.right.p1 {
+  left: 50px;
+  top: 10px;
+  background-color: #f30404;
+
+  transform: rotate(20deg) scaleX(-1);
+  --rotate-angle: 20deg;
+
+  opacity: 0;
+}
+
+.side-petal.right.p2 {
+  left: 43px;
+  top: 20px;
+  background-color: #ff0000;
+
+  transform: rotate(30deg) scaleX(-1);
+  --rotate-angle: 30deg;
+
+  opacity: 0;
+}
+
+
+
+.side-petal.right.p3,
+.side-petal.left.p3 {
+
+  width: 50px;
+  height: 90px;
+
+  background-color: #f50707;
+  border-radius: 0 30px 0 30px;
+
+}
+
+
+
+/* =========================
+   Pop Up
+========================= */
+
+.pop-up {
+  animation: petal-pop-up 1s ease-out forwards;
+}
+
+.pop-up-right {
+  animation: petal-pop-up-right 1s ease-out forwards;
+}
+
+
+@keyframes petal-pop-up {
+
+  from {
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotate(var(--rotate-angle));
+    opacity: 1;
+  }
+}
+
+
+@keyframes petal-pop-up-right {
+
+  from {
+    transform: rotate(90deg) scaleX(-1);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotate(var(--rotate-angle)) scaleX(-1);
+    opacity: 1;
+  }
+}
+
+
+
+/* =========================
+   Falling
+========================= */
+
+.falling {
+  width: 30px;
+  height: 50px;
+  background-color: #f30b0b;
+
+  border-radius: 0 30px 0 30px;
+
+  opacity: 0;
+}
+
+.back-petal {
+  top: 20px;
+  left: 35px;
+}
+
+.front-petal {
+  top: 10px;
+  left: 30px;
+}
+
+
+.fall-back-start {
+  animation: fall-back 5s ease-in forwards;
+}
+
+.fall-front-start {
+  animation: fall-front 5s ease-in forwards;
+}
+
+
+
+@keyframes fall-back {
+
+  to {
+    transform: rotate(90deg) translate(170px,90px);
+    opacity: 0.9;
+  }
+}
+
+
+@keyframes fall-front {
+
+  to {
+    transform: rotate(-60deg) translate(-120px,170px);
+    opacity: 1;
+  }
+}
+
+
+
+/* =========================
+   Glow
+========================= */
+
+@keyframes golden-pulse {
+
+  0% { box-shadow: 0 0 10px 3px rgba(255,215,0,0.1); }
+
+  50% { box-shadow: 0 0 20px 6px rgba(255,215,0,0.2); }
+
+  100% { box-shadow: 0 0 10px 3px rgba(255,215,0,0.1); }
+}
+
+
+
+/* =========================
+   Glass Dome
+========================= */
+
+.glass-dome {
+
+  position: relative;
+
+  width: 240px;
+  height: 320px;
+
+  border-radius: 110px 110px 0 0;
+
+  background:
+    radial-gradient(ellipse at top,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.02));
+
+  border: 2px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+    inset 0 0 20px rgba(255,255,255,0.08),
+    0 0 80px rgba(255,255,255,0.15);
+
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  padding-bottom: 20px;
+}
+
+
+
+/* =========================
+   Fireflies
+========================= */
+
+.fireflies {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+.firefly {
+
+  width: 6px;
+  height: 6px;
+
+  background: gold;
+  border-radius: 50%;
+
+  position: absolute;
+
+  box-shadow: 0 0 12px 4px gold;
+
+  animation: fly 8s linear infinite;
+}
+
+
+@keyframes fly {
+
+  to {
+    transform: translateY(-400px);
+    opacity: 0.2;
+  }
+}
+
+
+
+/* =========================
+   Base
+========================= */
+
+.brown {
+
+  width: 300px;
+  height: 8px;
+
+  background: #351a06;
+
+  position: absolute;
+  top: 590px;
+
+  border-radius: 10px;
+}
+
+
+
+/* =========================
+   ❤️ HEART
+========================= */
+
+.heart-container {
+
+  position: absolute;
+
+  width: 420px;
+  height: 380px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -52%);
+
+  z-index: 40;
+
+  pointer-events: none;
+}
+
+
+.heart-svg {
+
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+
+  stroke: #ff2d55;
+  stroke-width: 6;
+
+  filter: drop-shadow(0 0 15px #ff2d55);
+}
+
+
+.heart-svg path {
+
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+
+  animation:
+    heartDraw 3s ease-out forwards,
+    heartGlow 2s ease-in-out infinite alternate;
+}
+
+
+@keyframes heartDraw {
+
+  to { stroke-dashoffset: 0; }
+}
+
+
+@keyframes heartGlow {
+
+  from {
+    filter: drop-shadow(0 0 10px #ff2d55);
+  }
+
+  to {
+    filter: drop-shadow(0 0 28px #ff2d55);
+  }
+}
